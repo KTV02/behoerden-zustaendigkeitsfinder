@@ -147,3 +147,12 @@ Die Komponenten werden wegen gleichnamiger Testmodule in getrennten Prozessen ge
 Die Abdeckung wird aus dem tatsächlich verfügbaren Bestand gemessen. Öffentliche Snapshots und separat berechtigt importierte BZB-Daten sind getrennt; eingeschränkte Daten werden nicht mitgeliefert. Standortnähe beweist keine Zuständigkeit, und Ranking-Scores sind keine Wahrscheinlichkeiten. Bei Öffnungszeiten, Unterlagen und regional abweichenden Leistungen bleibt die amtliche Detailseite maßgeblich.
 
 Datenlizenzen und Namensnennungen gelten je Quelle; die MIT-Lizenz im Resolver gilt für dessen Code und ist keine pauschale Lizenz des gesamten Repositories. Siehe [Datenquellen und Lizenzen](docs/data-sources.md), [Architektur](docs/architecture.md), [Beitragen](CONTRIBUTING.md) und [Bereinigungsprotokoll](docs/cleanup-2026-11-14.md).
+
+## Automatisierte Prüfungen
+
+GitHub Actions führt bei Pushes und Pull Requests die Python-Tests der drei Komponenten mit PostGIS 16 aus. Ein zweiter Job baut das Resolver-Image und prüft, ob die installierte CLI den mitgelieferten Katalog mit 36 Kategorien ohne Netzwerk laden kann. Images bleiben beim CI-Build auf dem Runner. Für den lokalen Betrieb baut Docker Compose das Image wie oben beschrieben.
+
+```bash
+docker build --tag behoerden-resolver:ci behoerden-resolver
+docker run --rm --network none behoerden-resolver:ci categories
+```
